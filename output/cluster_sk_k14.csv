@@ -1,0 +1,15 @@
+﻿cluster,n_at_bats,setup,knockout,greatest_diff_pair,w_forward,w_reverse,max_pair_asymmetry
+0,6486,"SL, FF, SI, CU",CH,"(CU, CH)",0.0501,0.0334,0.2007
+1,5358,"FC, SI, FF, CU",CH,"(CU, CH)",0.0325,0.0226,0.1782
+2,626,"FF, CH, SI, FC, ST, CU","FS, SL","(ST, CH)",0.0142,0.0061,0.3952
+3,7480,"SI, FF, ST, CU",CH,"(CU, CH)",0.0749,0.0411,0.2908
+4,1709,"CU, SI, FC","FS, SL, ST","(ST, FS)",0.0492,0.0318,0.2149
+5,10946,"FC, SI, ST, FF",(なし),"(FF, ST)",0.0513,0.0491,0.0215
+6,2046,"FF, SI, CU, ST","CH, FC, SL","(CH, FC)",0.0576,0.0343,0.2539
+7,4068,"FC, FF","KC, SL, ST","(FC, KC)",0.0078,0.0,0.9967
+8,2151,"FF, FC, CU, ST","FS, SI","(CU, SI)",0.0069,0.0038,0.287
+9,2264,"FF, SI, FC, KC","CH, SL","(KC, CH)",0.0302,0.0206,0.19
+10,7432,"FS, SI, FF, SL",(なし),"(SL, FS)",0.0296,0.0223,0.1398
+11,5314,"FF, ST, SI, FC",CH,"(FC, CH)",0.0147,0.0002,0.9668
+12,4810,"CH, FF, KC, SI",(なし),"(KC, CH)",0.0297,0.0221,0.1451
+13,15090,"CH, SL, FF",(なし),"(SL, CH)",0.0339,0.0259,0.1328

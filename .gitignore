@@ -1,0 +1,14 @@
+# Statcastの生データ・中間データは配布しない(再取得できる。src/fetch_data.py 参照)
+data/
+# 図と分析結果の出力先
+output/
+# ただし論文比較に使う小さな集計結果は追跡する
+!output/
+output/*
+!output/*.csv
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
