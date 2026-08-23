@@ -460,6 +460,31 @@ SGTを別の埋め込みに替えても解決しない(離散性はデータ側�
 つまり「セットアップ→ノックアウト」の一方通行構造は、大半のクラスタでは穏やかな傾向として
 現れるものであり、極端な2例は逆方向がほぼゼロという数値的に脆い状況に依存している。
 
+## ライセンスと引用
+
+本リポジトリのコードは MIT ライセンス([LICENSE](LICENSE))。
+
+**引用元の論文**（本リポジトリはこの論文の手法を独自に再実装したもの。論文はコードを
+公開しておらず、Section 2.3に「GMMとEMアルゴリズムは自前で実装した」と記載がある）:
+
+> Prasad, A. *Decoding MLB Pitch Sequencing Strategies via Directed Graph Embeddings.*
+> MIT Sloan Sports Analytics Conference, 2021.
+> https://www.sloansportsconference.com/research-papers/decoding-mlb-pitch-sequencing-strategies-via-directed-graph-embeddings
+
+**依存パッケージのライセンス**: pybaseball (MIT)、scikit-learn / networkx / pandas /
+numpy / scipy (BSD)、pyarrow (Apache-2.0)、matplotlib (PSFベース)。
+
+⚠️ **`sgt` パッケージはライセンスが不明瞭**です。元リポジトリ
+([cran2367/sgt](https://github.com/cran2367/sgt)) にライセンスファイルがなく、
+PyPI版に含まれる LICENSE はパッケージングテンプレートの初期値のまま
+(著作権者が "The Python Packaging Authority")。本リポジトリは `sgt` を同梱せず
+`requirements.txt` に記載するだけなので、利用者が各自 PyPI から取得する形になる。
+利用形態によっては作者への確認を推奨。
+
+**データ**: Statcastの投球データは同梱していない。スクリプトが
+[pybaseball](https://github.com/jldbc/pybaseball) 経由で取得する。
+再配布は行っていないため、MLBの利用規約に関する判断は利用者側に委ねられる。
+
 ## 動作確認済み
 
 2023-05-01〜05-03の3日間・小サンプルでエンドツーエンドの動作を確認済み
