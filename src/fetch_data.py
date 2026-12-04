@@ -6,7 +6,8 @@ Statcastから投球データを取得し、打席単位の球種シーケンス
 import argparse
 import sys
 import pandas as pd
-from pybaseball import statcast, playerid_reverse_lookup
+from pybaseball import statcast
+import pitcher_names
 
 sys.stdout.reconfigure(encoding="utf-8")  # Windowsのcp932コンソールでも投手名(José等)を表示できるようにする
 
@@ -72,9 +73,7 @@ def main():
 
     # 投手名を付与(可読性のため)
     ids = sequences["pitcher"].unique().tolist()
-    names = playerid_reverse_lookup(ids, key_type="mlbam")[
-        ["key_mlbam", "name_first", "name_last"]
-    ]
+    names = pitcher_names.lookup(ids, raw)
     names["pitcher_name"] = names["name_first"] + " " + names["name_last"]
     sequences = sequences.merge(
         names[["key_mlbam", "pitcher_name"]], left_on="pitcher", right_on="key_mlbam", how="left"

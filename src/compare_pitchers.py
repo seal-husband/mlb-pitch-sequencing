@@ -17,10 +17,15 @@ from matplotlib import font_manager
 from matplotlib.lines import Line2D
 
 sys.stdout.reconfigure(encoding="utf-8")
-for _f in ["Yu Gothic", "MS Gothic", "Meiryo", "Noto Sans CJK JP"]:
+# Windows → macOS → Linux の順に、最初に見つかったものを使う
+for _f in ["Yu Gothic", "MS Gothic", "Meiryo", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+           "Noto Sans CJK JP", "Noto Sans JP", "IPAexGothic", "IPAGothic", "TakaoGothic"]:
     if any(_f == f.name for f in font_manager.fontManager.ttflist):
         plt.rcParams["font.family"] = _f
         break
+else:
+    print("[warn] 日本語フォントが見つからない。図の日本語が□になる"
+          "(Linux なら fonts-noto-cjk か fonts-ipafont-gothic を入れる)", file=sys.stderr)
 plt.rcParams["axes.unicode_minus"] = False
 
 from pitcher_profile import load_pitcher, dependency_matrix

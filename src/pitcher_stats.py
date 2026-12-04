@@ -10,7 +10,8 @@ xwOBA(打球の初速と角度から期待される成績)は運の影響を除�
 import argparse
 import sys
 import pandas as pd
-from pybaseball import statcast, playerid_reverse_lookup
+from pybaseball import statcast
+import pitcher_names
 import pybaseball
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -56,7 +57,7 @@ def main():
     stats["K-BB%"] = stats["K%"] - stats["BB%"]
     stats = stats[stats["TBF"] >= args.min_tbf]
 
-    names = playerid_reverse_lookup(stats.index.tolist(), key_type="mlbam")
+    names = pitcher_names.lookup(stats.index.tolist(), df)
     names["name"] = (names["name_first"] + " " + names["name_last"]).str.title()
     stats = stats.merge(names.set_index("key_mlbam")["name"], left_index=True, right_index=True)
 

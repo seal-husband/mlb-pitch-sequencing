@@ -74,6 +74,7 @@ python compare_pitchers.py --specs "2018,2019:Kershaw" "2026:Yamamoto" \
 | `count_analysis.py` | カウント別・決め球の分析 |
 | `pitcher_stats.py` | 投手成績(被xwOBA等)をStatcastから算出 |
 | `pitcher_profile.py` / `compare_pitchers.py` | 個別投手の配球ネットワーク可視化 |
+| `pitcher_names.py` | 投手IDに名前を付ける共通処理(Chadwick登録表を引けないときは Statcast の player_name で補う) |
 
 ## 図の読み方
 
