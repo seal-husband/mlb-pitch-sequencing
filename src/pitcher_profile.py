@@ -20,11 +20,16 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from sgt import SGT
 
-# Windowsで日本語が豆腐(□)になるのを防ぐ。利用可能な日本語フォントを探して設定する。
-for _f in ["Yu Gothic", "MS Gothic", "Meiryo", "Noto Sans CJK JP"]:
+# 日本語が豆腐(□)になるのを防ぐ。利用可能な日本語フォントを探して設定する。
+# Windows → macOS → Linux の順に、最初に見つかったものを使う
+for _f in ["Yu Gothic", "MS Gothic", "Meiryo", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+           "Noto Sans CJK JP", "Noto Sans JP", "IPAexGothic", "IPAGothic", "TakaoGothic"]:
     if any(_f == f.name for f in font_manager.fontManager.ttflist):
         plt.rcParams["font.family"] = _f
         break
+else:
+    print("[warn] 日本語フォントが見つからない。図の日本語が□になる"
+          "(Linux なら fonts-noto-cjk か fonts-ipafont-gothic を入れる)", file=sys.stderr)
 plt.rcParams["axes.unicode_minus"] = False
 
 sys.stdout.reconfigure(encoding="utf-8")

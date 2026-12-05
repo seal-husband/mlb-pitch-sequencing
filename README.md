@@ -39,6 +39,11 @@ cd src
 # 1. Statcastから投球データを取得し、打席単位の球種シーケンスを作る
 python fetch_data.py --start 2026-03-25 --end 2026-08-22 --min-pitches 1000 \
     --out ../data/at_bat_sequences_2026.parquet
+#    取得済みのシーズンファイル(非公開の statcast-data)があれば、Savant から取らずにそこから作れる
+#    (--game-types の既定は R=レギュラーシーズンのみ)
+python fetch_data.py --raw ../../statcast-data/data/statcast_2026.parquet \
+    --start 2026-03-01 --end 2026-11-30 --min-pitches 1000 \
+    --out ../data/at_bat_sequences_2026.parquet
 
 # 2. SGT埋め込み + GMMクラスタリング(論文 Section 2-3, Table 1相当)
 #    --collapse-rare は希少球種(SV/CS/EP)を統合し分散ゼロの次元を減らす
@@ -74,6 +79,7 @@ python compare_pitchers.py --specs "2018,2019:Kershaw" "2026:Yamamoto" \
 | `count_analysis.py` | カウント別・決め球の分析 |
 | `pitcher_stats.py` | 投手成績(被xwOBA等)をStatcastから算出 |
 | `pitcher_profile.py` / `compare_pitchers.py` | 個別投手の配球ネットワーク可視化 |
+| `pitcher_names.py` | 投手IDに名前を付ける共通処理(Chadwick登録表を引けないときは Statcast の player_name で補う) |
 
 ## 図の読み方
 
