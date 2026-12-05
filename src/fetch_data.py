@@ -6,6 +6,7 @@ Statcastから投球データを取得し、打席単位の球種シーケンス
 import argparse
 import sys
 import pandas as pd
+import pyarrow.parquet as pq
 from pybaseball import statcast
 import pitcher_names
 
@@ -25,6 +26,18 @@ EXCLUDE_PITCH_TYPES = {"PO", "IN", "AB", "UN", "FA", ""}
 def fetch_statcast(start_dt: str, end_dt: str) -> pd.DataFrame:
     print(f"Fetching Statcast data {start_dt} -> {end_dt} ...")
     df = statcast(start_dt=start_dt, end_dt=end_dt)
+    print(f"  raw rows: {len(df):,}")
+    return df
+
+
+def read_raw(path: str, start_dt: str, end_dt: str, game_types) -> pd.DataFrame:
+    """取得済みのシーズンファイルから、期間と試合種別で絞って読む"""
+    print(f"Reading {path} ({start_dt} -> {end_dt}, game_type in {game_types}) ...")
+    # statcast-data は列を Arrow 型のまま保存している。そのまま使うと、打席ごとの球種リストも
+    # Arrow 型として書かれ、読み戻せなくなるので、pandas 標準の型で読む
+    df = pq.read_table(path).to_pandas(ignore_metadata=True)
+    d = pd.to_datetime(df["game_date"])
+    df = df[(d >= start_dt) & (d <= end_dt) & df["game_type"].isin(game_types)]
     print(f"  raw rows: {len(df):,}")
     return df
 
@@ -62,9 +75,17 @@ def main():
     parser.add_argument("--out", default="../data/at_bat_sequences.parquet")
     parser.add_argument("--min-pitches", type=int, default=200,
                          help="この球数未満しか投げていない投手は分析対象から除外")
+    parser.add_argument("--raw", default=None,
+                        help="Savant から取らず、取得済みのシーズンファイル(statcast-data の "
+                             "data/statcast_YYYY.parquet)から作る。--start/--end で日付を絞る")
+    parser.add_argument("--game-types", default="R",
+                        help="--raw のとき残す試合種別(カンマ区切り。R=レギュラー、F,D,L,W=ポストシーズン)")
     args = parser.parse_args()
 
-    raw = fetch_statcast(args.start, args.end)
+    if args.raw:
+        raw = read_raw(args.raw, args.start, args.end, args.game_types.split(","))
+    else:
+        raw = fetch_statcast(args.start, args.end)
     sequences = build_at_bat_sequences(raw)
 
     pitch_counts = raw.groupby("pitcher").size()
